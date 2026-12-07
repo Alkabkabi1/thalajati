@@ -1,5 +1,7 @@
 # ثلاجتي (Thalajati) — Software Requirements Specification
 
+> **Friend / hackathon playbook:** building a *different* app for نمكين? Start here → [`HACKATHON-GUIDE.md`](HACKATHON-GUIDE.md) (idea → MVP → brand → **Cursor** AI workflow). This README is the product spec for ثلاجتي itself.
+
 مساعد قرار لطبخ البيت: يقترح وصفات من محتويات الثلاجة، أو اقتراحًا عشوائيًا لطبق رئيسي بدون تكرار ممل خلال أسبوع، مع إمكانية إضافة وصفات شخصية تغذي نفس محرك القرار.
 
 | | |
@@ -7,6 +9,8 @@
 | **النوع** | تطبيق ويب ثابت (HTML / CSS / JS) + جدول Supabase للوصفات المضافة |
 | **اللغة** | عربية، اتجاه RTL |
 | **المستودع** | https://github.com/Alkabkabi1/thalajati |
+| **التطبيق الحي** | https://alkabkabi1.github.io/thalajati/ |
+| **العرض التقديمي** | [`pitch/`](pitch/) · [HTML](pitch/index.html) · [PPTX](pitch/thalajati-pitch.pptx) |
 | **الجمهور** | من يدير طبخ البيت يوميًا ويريد قرارًا سريعًا + قائمة شراء |
 
 ---
@@ -156,8 +160,17 @@ thalajati/
 │   └── ui.js           # بطاقات، عارض القائمة، تأثيرات
 ├── supabase/
 │   └── user_recipes.sql
+├── brand/              # مهمة 3 — موقع الهوية (Brand Hub)
+│   ├── index.html
+│   ├── brand.css
+│   └── assets/         # غلاف، بنرات أقسام، mockups ملوّنة
 ├── docs/
-│   └── hackathon-tasks.md
+│   ├── hackathon-tasks.md
+│   └── wireframes/     # مهمة 2 — شاشات MVP أبيض/أسود
+│       ├── index.html
+│       ├── 01-home.html … 05-add-recipe.html
+│       ├── wireframe.css
+│       └── screenshots/  # لقطات الشاشات للـ README / PDF
 ├── images/dish-*.jpg   # صور الأطباق
 └── scripts/            # تنزيل/إعادة بناء صور من ويكيميديا (اختياري)
 ```
@@ -233,6 +246,76 @@ thalajati/
 - [ ] الفلاتر تضيّق القائمة دون إعادة الاستبيان.
 - [ ] العشوائي لا يقترح غير الأطباق الرئيسية.
 - [ ] الواجهة عربية RTL على الموبايل بشكل مقروء.
+
+---
+
+## 12. هاكاثون نمكّن — المهمة 2 (MVP Wireframes)
+
+طبقة أولى **أبيض / أسود فقط** (بدون ألوان الهوية). HTML تفاعلي + لقطات شاشة أدناه.
+
+**فهرس HTML:** [`docs/wireframes/index.html`](docs/wireframes/index.html)
+
+**قدرات الـ MVP:** من الثلاجة → نتائج + شراء · عشوائي لبكرة · أضيفي وصفتي
+
+### 01 — الرئيسية
+مساران قرار + رابط إضافة وصفة · [`01-home.html`](docs/wireframes/01-home.html)
+
+![Wireframe الرئيسية](docs/wireframes/screenshots/01-home.png)
+
+### 02 — الثلاجة
+خطوة المكونات (بعد أشخاص / ممنوعات) · [`02-fridge.html`](docs/wireframes/02-fridge.html)
+
+![Wireframe الثلاجة](docs/wireframes/screenshots/02-fridge.png)
+
+### 03 — النتائج
+بطاقة + فلاتر + قائمة شراء · [`03-results.html`](docs/wireframes/03-results.html)
+
+![Wireframe النتائج](docs/wireframes/screenshots/03-results.png)
+
+### 04 — العشوائي
+طبق رئيسي + غيرها · [`04-random.html`](docs/wireframes/04-random.html)
+
+![Wireframe العشوائي](docs/wireframes/screenshots/04-random.png)
+
+### 05 — أضيفي وصفتي
+نموذج + chips مكونات · [`05-add-recipe.html`](docs/wireframes/05-add-recipe.html)
+
+![Wireframe أضيفي وصفتي](docs/wireframes/screenshots/05-add-recipe.png)
+
+**تسليم PDF:** استخدمي اللقطات في `docs/wireframes/screenshots/` أو صوّري من HTML واجمعيها في PDF بعنوان «ثلاجتي — MVP شاشات أولية».
+
+نصوص المهام 1–3: [`docs/hackathon-tasks.md`](docs/hackathon-tasks.md)
+
+---
+
+## 13. هاكاثون نمكّن — المهمة 3 (Brand Hub + التطبيق بهويتك)
+
+حسب شرائح اليوم: **نتيجتان** في رابطين.
+
+| النتيجة | الرابط |
+|---------|--------|
+| موقع الهوية (Brand Hub) | [`brand/index.html`](brand/index.html) |
+| التطبيق بهويتك | [`index.html`](index.html) |
+
+دليل مصقول: غلاف مخصّص + بنرات أقسام + لوحة إلهام + ألوان/خطوط/شعار (مساحة آمنة + ممنوعات بصرية) + عيّنات واجهة + معرض **Wireframes B/W** ومعرض **شاشات ملوّنة** جنبًا إلى جنب + بوسترز 4:5 + أسلوب كتابة.
+
+أصول الهوية: [`brand/assets/`](brand/assets/) (غلاف وبنرات) و [`brand/assets/app/`](brand/assets/app/) (لقطات المنتج الحقيقي داخل إطارات جوال).
+
+المسار البصري: **دليل هوية → شاشات أبيض/أسود → تصميم نهائي ملوّن**.
+
+---
+
+## 14. هاكاثون نمكّن — العرض التقديمي (يوم ٥)
+
+| النتيجة | الرابط |
+|----------|--------|
+| Outline | [`pitch/outline.md`](pitch/outline.md) |
+| Design System | [`pitch/design-system.md`](pitch/design-system.md) |
+| HTML artifact | [`pitch/index.html`](pitch/index.html) · حي: https://alkabkabi1.github.io/thalajati/pitch/ |
+| PowerPoint | [`pitch/thalajati-pitch.pptx`](pitch/thalajati-pitch.pptx) |
+| التطبيق (GitHub Pages) | https://alkabkabi1.github.io/thalajati/ |
+
+٣ دقائق · ١٦ شريحة · بدون إجبار على AI Agent (بونص). تسجيل الشاشة لشريحة العرض يُضاف لاحقًا.
 
 ---
 

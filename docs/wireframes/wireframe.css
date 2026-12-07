@@ -1,0 +1,358 @@
+/* ثلاجتي — MVP wireframes (أبيض / أسود فقط) */
+:root {
+  --ink: #111;
+  --muted: #555;
+  --line: #222;
+  --fill: #f5f5f5;
+  --white: #fff;
+  --chip: #eee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: #ddd;
+}
+
+body.gallery {
+  padding: 1.5rem;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.phone {
+  width: min(100%, 390px);
+  min-height: 720px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-bar {
+  border-bottom: 2px solid var(--ink);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.screen {
+  flex: 1;
+  padding: 1rem 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.back {
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.brand-box {
+  border: 2px solid var(--ink);
+  padding: 1rem;
+  text-align: center;
+}
+
+.logo-box {
+  width: 56px;
+  height: 70px;
+  margin: 0 auto 0.6rem;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 1.55rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.muted {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.preview-box {
+  margin-top: 0.75rem;
+  border: 2px dashed var(--ink);
+  padding: 0.6rem;
+  text-align: right;
+}
+
+.preview-img {
+  height: 72px;
+  border: 1px solid var(--ink);
+  background: var(--fill);
+  margin-bottom: 0.4rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.stack {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.btn.ghost {
+  background: var(--white);
+}
+
+.link-plain {
+  display: block;
+  text-align: center;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.progress-bar {
+  height: 8px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+}
+
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.panel {
+  border: 2px solid var(--ink);
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stepper span {
+  min-width: 1.6rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  padding: 0.15rem 0.35rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  border: 1.5px solid var(--ink);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+  background: var(--white);
+}
+
+.chip.on {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sticky {
+  margin-top: auto;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.card {
+  border: 2px solid var(--ink);
+}
+
+.card-img {
+  height: 140px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--fill);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.card-body {
+  padding: 0.7rem 0.75rem;
+}
+
+.meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.filters {
+  border: 1.5px dashed var(--ink);
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.shop {
+  border: 2px solid var(--ink);
+  padding: 0.65rem;
+}
+
+.shop .chips {
+  margin-top: 0.45rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.field .box {
+  border: 2px solid var(--ink);
+  min-height: 2.4rem;
+  background: var(--white);
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.55rem 0.65rem;
+}
+
+.field .box.tall {
+  min-height: 5.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-sq {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.gallery h1 {
+  margin-bottom: 0.35rem;
+}
+
+.gallery .intro {
+  max-width: 52rem;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  max-width: 1100px;
+}
+
+.gallery-card {
+  border: 2px solid var(--ink);
+  background: var(--white);
+  padding: 0.85rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.gallery-card strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.gallery-card span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}

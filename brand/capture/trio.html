@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screens hero capture</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        min-height: 720px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(ellipse 70% 55% at 50% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
+          linear-gradient(160deg, #6f8f78 0%, #3f6a52 48%, #2f6f4e 100%);
+        padding: 40px 48px 72px;
+        position: relative;
+        overflow: hidden;
+        font-family: "Cairo", "Segoe UI", sans-serif;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle at 30% 30%, rgba(224, 184, 74, 0.25), transparent 60%);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      body::before {
+        left: -40px;
+        bottom: -60px;
+      }
+      body::after {
+        right: -50px;
+        top: -40px;
+      }
+      .stage {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      .device {
+        width: 250px;
+        height: 520px;
+        border-radius: 36px;
+        background: #0f1612;
+        padding: 9px;
+        box-shadow:
+          0 24px 50px rgba(0, 0, 0, 0.35),
+          inset 0 0 0 1.5px #2a3830;
+        position: relative;
+        flex: 0 0 auto;
+      }
+      .device.mid {
+        width: 280px;
+        height: 580px;
+        border-radius: 40px;
+        transform: translateY(-18px);
+        z-index: 2;
+      }
+      .device::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 78px;
+        height: 22px;
+        border-radius: 14px;
+        background: #0a0f0c;
+        z-index: 3;
+      }
+      .device.mid::before {
+        width: 90px;
+        height: 26px;
+      }
+      .screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #f3f6f1;
+      }
+      .device.mid .screen {
+        border-radius: 32px;
+      }
+      .screen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+      .label {
+        position: absolute;
+        right: 40px;
+        bottom: 28px;
+        margin: 0;
+        color: #fff;
+        font-size: 2.6rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        z-index: 2;
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="device">
+        <div class="screen"><img id="img1" alt="" /></div>
+      </div>
+      <div class="device mid">
+        <div class="screen"><img id="img2" alt="" /></div>
+      </div>
+      <div class="device">
+        <div class="screen"><img id="img3" alt="" /></div>
+      </div>
+    </div>
+    <p class="label">الشاشات</p>
+    <script>
+      (function () {
+        var base = "../assets/app/";
+        document.getElementById("img1").src = base + "screen-02-fridge.png";
+        document.getElementById("img2").src = base + "screen-01-home.png";
+        document.getElementById("img3").src = base + "screen-03-results.png";
+      })();
+    </script>
+  </body>
+</html>
