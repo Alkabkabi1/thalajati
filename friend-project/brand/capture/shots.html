@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=390" />
+    <title>Nabda capture shots</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --sky: #e0f2fe;
+        --teal: #50b8b8;
+        --coral: #ff8a80;
+        --cream: #f8f9fa;
+        --ink: #334155;
+        --muted: #64748b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Tajawal, sans-serif;
+        background: #cbd5e1;
+        color: var(--ink);
+        padding: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .phone {
+        width: 390px;
+        height: 780px;
+        background: var(--cream);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .pad { padding: 18px 16px 90px; flex: 1; }
+      .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .mark {
+        width: 48px; height: 48px; border-radius: 16px;
+        background: linear-gradient(135deg, #50b8b8, #7ad4d0);
+        display: grid; place-items: center; font-size: 22px;
+      }
+      h1 { margin: 0; font-size: 22px; }
+      .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+      .watch {
+        background: #fff; border-radius: 14px; padding: 8px 10px;
+        font-size: 11px; font-weight: 700; color: #3a9a9a;
+        box-shadow: 0 0 0 1px var(--sky);
+      }
+      .card {
+        background: rgba(255,255,255,.95);
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: 0 0 0 1px var(--sky), 0 10px 28px rgba(80,184,184,.15);
+      }
+      .alert {
+        background: #fff;
+        border-radius: 20px;
+        padding: 14px;
+        margin-bottom: 14px;
+        box-shadow: 0 0 0 1px #ffd5d0, 0 10px 28px rgba(255,138,128,.2);
+      }
+      .alert strong { display: block; font-size: 14px; }
+      .alert p { margin: 6px 0 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+      .btn-coral {
+        border: 0; border-radius: 999px; background: var(--coral); color: #fff;
+        padding: 8px 14px; font-weight: 700; font-size: 13px;
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .emo {
+        min-height: 88px; border-radius: 18px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 4px; font-weight: 800; font-size: 14px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      .chip { background: var(--sky); color: #0f766e; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; }
+      .chip.on { background: var(--teal); color: #fff; }
+      .box { border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+      .box h3 { margin: 0 0 4px; font-size: 13px; }
+      .box p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+      .say { background: rgba(224,242,254,.8); }
+      .child { background: #fff1ee; }
+      .btn-teal {
+        width: 100%; border: 0; border-radius: 14px; background: var(--teal); color: #fff;
+        padding: 12px; font-weight: 800; font-size: 13px;
+      }
+      .breath {
+        width: 160px; height: 160px; margin: 36px auto; border-radius: 50%;
+        background: linear-gradient(135deg, #50b8b8, #8ad9d5);
+        display: grid; place-items: center; color: #fff; font-weight: 800; text-align: center;
+        box-shadow: 0 0 0 18px rgba(224,242,254,.7);
+      }
+      .pos { background: linear-gradient(135deg, #fff7f6, #eef9ff); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+      .pos .badge { font-size: 11px; font-weight: 800; color: #0f766e; background: var(--sky); border-radius: 999px; padding: 2px 8px; }
+      .pos p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; }
+      .nav {
+        position: absolute; inset-inline: 0; bottom: 0; background: rgba(255,255,255,.96);
+        border-top: 1px solid var(--sky); display: grid; grid-template-columns: repeat(3, 1fr);
+        text-align: center; font-size: 12px; font-weight: 800; padding: 10px 6px 14px;
+      }
+      .nav span { color: #94a3b8; }
+      .nav .on { color: #0f766e; background: color-mix(in srgb, var(--sky) 85%, white); border-radius: 12px; padding: 8px 4px; }
+      h2 { margin: 0; font-size: 17px; }
+      .lead { margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <!-- 01 home + alert -->
+    <div class="phone" id="shot-01">
+      <div class="pad">
+        <div class="header">
+          <div class="brand">
+            <div class="mark">💓</div>
+            <div><h1>نَبْضَة</h1><p class="sub">مدرب مشاعر لطيف للكل ✨</p></div>
+          </div>
+          <div class="watch">محاكاة تنبيه الساعة ⌚</div>
+        </div>
+        <div class="alert">
+          <strong>تنبيه لطيف من نبضة</strong>
+          <p>لاحظت أن نبضك ارتفع قليلاً.. هل تود أن نكتشف شعورك معاً؟</p>
+          <button class="btn-coral" type="button">نعم، لنبدأ</button>
+        </div>
+        <div class="card">
+          <h2>عجلة المشاعر</h2>
+          <p class="lead">اختر كيف تشعر الآن… نساعدك بلطف</p>
+          <div class="grid">
+            <div class="emo" style="background:#FEF3C7">😊<span>فرح</span></div>
+            <div class="emo" style="background:#DBEAFE">😢<span>حزن</span></div>
+            <div class="emo" style="background:#FFE4E1">😠<span>غضب</span></div>
+            <div class="emo" style="background:#E0E7FF">😰<span>توتر وخوف</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav"><span class="on">💜 المشاعر</span><span>💨 التنفس</span><span>✨ الإيجابيات</span></div>
+    </div>
+
+    <!-- 02 feelings -->
+    <div class="phone" id="shot-02">
+      <div class="pad">
+        <div class="header">
+          <div class="brand">
+            <div class="mark">💓</div>
+            <div><h1>نَبْضَة</h1><p class="sub">مدرب مشاعر لطيف للكل ✨</p></div>
+          </div>
+          <div class="watch">محاكاة تنبيه الساعة ⌚</div>
+        </div>
+        <div class="card">
+          <h2>عجلة المشاعر</h2>
+          <p class="lead">اختر كيف تشعر الآن… نساعدك بلطف</p>
+          <div class="grid">
+            <div class="emo" style="background:#FEF3C7">😊<span>فرح</span></div>
+            <div class="emo" style="background:#DBEAFE">😢<span>حزن</span></div>
+            <div class="emo" style="background:#FFE4E1; outline:3px solid rgba(80,184,184,.55)">😠<span>غضب</span></div>
+            <div class="emo" style="background:#E0E7FF">😰<span>توتر وخوف</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav"><span class="on">💜 المشاعر</span><span>💨 التنفس</span><span>✨ الإيجابيات</span></div>
+    </div>
+
+    <!-- 03 cards -->
+    <div class="phone" id="shot-03">
+      <div class="pad">
+        <div class="header">
+          <div class="brand">
+            <div class="mark">💓</div>
+            <div><h1>نَبْضَة</h1><p class="sub">مدرب مشاعر لطيف للكل ✨</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>غضب</h2>
+          <p class="lead">أدق شوي… أي شعور أقرب؟</p>
+          <div class="chips">
+            <span class="chip on">مُرهق</span>
+            <span class="chip">محبط</span>
+            <span class="chip">غير مسموع</span>
+          </div>
+          <div class="box say">
+            <h3>🗣️ كيف تعبّر عن نفسك</h3>
+            <p>أنا مرهق والغضب طالع من التعب، أحتاج استراحة قبل ما أتكلم أكثر.</p>
+          </div>
+          <div class="box child">
+            <h3>🧒 كيف تشرحه لطفلك</h3>
+            <p>جسمك يقول: بطارية منخفضة! خلّنا نشحنها بلعبة هادية أو كوب ماء.</p>
+          </div>
+          <button class="btn-teal" type="button">هيا نتنفس سوا 🫧</button>
+        </div>
+      </div>
+      <div class="nav"><span class="on">💜 المشاعر</span><span>💨 التنفس</span><span>✨ الإيجابيات</span></div>
+    </div>
+
+    <!-- 04 breathe -->
+    <div class="phone" id="shot-04">
+      <div class="pad">
+        <div class="header">
+          <div class="brand">
+            <div class="mark">💓</div>
+            <div><h1>نَبْضَة</h1><p class="sub">مدرب مشاعر لطيف للكل ✨</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>تمرين التنفس</h2>
+          <p class="lead">راقب الدائرة… وتنفّس معها بهدوء</p>
+          <div class="breath">شهيق عميق...</div>
+          <p class="lead" style="text-align:center">كل دورة ≈ ٤ ثوانٍ شهيق · ٤ حبس · ٤ زفير</p>
+        </div>
+      </div>
+      <div class="nav"><span>💜 المشاعر</span><span class="on">💨 التنفس</span><span>✨ الإيجابيات</span></div>
+    </div>
+
+    <!-- 05 positives -->
+    <div class="phone" id="shot-05">
+      <div class="pad">
+        <div class="header">
+          <div class="brand">
+            <div class="mark">💓</div>
+            <div><h1>نَبْضَة</h1><p class="sub">مدرب مشاعر لطيف للكل ✨</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>صندوق الإيجابيات</h2>
+          <p class="lead">تذكّر الأشياء الحلوة فيك وفي يومك</p>
+          <div class="pos"><span class="badge">عنّي</span><p>أنا شخص طيب… حتى لو يومي كان صعب.</p></div>
+          <div class="pos"><span class="badge">موقف جميل</span><p>ضحكت اليوم ضحكة حقيقية، وهذا إنجاز صغير وجميل.</p></div>
+          <div class="pos"><span class="badge">عطيّة</span><p>ساعدت أحداً أو استمعت له، وقلبي كبر شوي.</p></div>
+          <button class="btn-teal" type="button">احفظ في صندوقي ✨</button>
+        </div>
+      </div>
+      <div class="nav"><span>💜 المشاعر</span><span>💨 التنفس</span><span class="on">✨ الإيجابيات</span></div>
+    </div>
+  </body>
+</html>

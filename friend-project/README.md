@@ -15,9 +15,9 @@
 
 نصوص التسليم: [`docs/hackathon-tasks.md`](docs/hackathon-tasks.md)
 
-## كيف تفتحه محليًا؟
+## التقنية
 
-افتح `index.html` في المتصفح. لا تثبيت.
+HTML + CSS + JS فقط (بدون Tailwind / بدون إطار عمل). افتح `index.html` في المتصفح — لا تثبيت.
 
 ## ماذا يفعل؟
 

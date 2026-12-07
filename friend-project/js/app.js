@@ -27,9 +27,7 @@
       el.classList.toggle("hidden", key !== name);
     });
     navButtons.forEach((btn) => {
-      const active = btn.dataset.nav === name;
-      btn.classList.toggle("nav-active", active);
-      btn.classList.toggle("text-slate-400", !active);
+      btn.classList.toggle("nav-active", btn.dataset.nav === name);
     });
     if (name === "breathe") startBreathing();
     else stopBreathing();
@@ -65,45 +63,30 @@
 
   function renderCards(sub) {
     cardsEl.classList.remove("hidden");
+    const helpLabel =
+      selectedEmotion.intervention === "breathe"
+        ? "هيا نتنفس سوا 🫧"
+        : selectedEmotion.intervention === "positives"
+          ? "افتح صندوق الإيجابيات 🎁"
+          : "ارجع لعجلة المشاعر 🌈";
+
     cardsEl.innerHTML = `
-      <article class="expression-card bg-skySoft/70 ring-1 ring-skySoft">
+      <article class="expression-card say">
         <h3>🗣️ كيف تعبّر عن نفسك</h3>
         <p>${sub.say}</p>
       </article>
-      <article class="expression-card bg-[#FFF1EE] ring-1 ring-[#FFD8D3]">
+      <article class="expression-card child">
         <h3>🧒 كيف تشرحه لطفلك</h3>
         <p>${sub.child}</p>
       </article>
-      <button type="button" id="btn-open-help" class="w-full rounded-2xl bg-tealCalm py-3 text-sm font-extrabold text-white shadow-soft transition hover:brightness-105 active:scale-[0.98]">
-        ${
-          selectedEmotion.intervention === "breathe"
-            ? "هيا نتنفس سوا 🫧"
-            : selectedEmotion.intervention === "positives"
-              ? "افتح صندوق الإيجابيات 🎁"
-              : "ارجع لعجلة المشاعر 🌈"
-        }
-      </button>
+      <button type="button" id="btn-open-help" class="btn-teal">${helpLabel}</button>
     `;
 
-    const helpBtn = document.getElementById("btn-open-help");
-    helpBtn.addEventListener("click", () => {
+    document.getElementById("btn-open-help").addEventListener("click", () => {
       if (selectedEmotion.intervention === "breathe") showPanel("breathe");
-      else if (selectedEmotion.intervention === "positives")
-        showPanel("positives");
+      else if (selectedEmotion.intervention === "positives") showPanel("positives");
       else showPanel("feelings");
     });
-  }
-
-  function maybeAutoIntervene(emotion) {
-    if (!emotion.intervention) return;
-    // Soft delay so the user sees the cards first; they can also jump via button/nav
-    window.setTimeout(() => {
-      if (selectedEmotion?.id !== emotion.id) return;
-      // Don't auto-jump if user already left feelings
-      if (!panels.feelings.classList.contains("hidden")) {
-        // Keep user on cards; only gently hint by not forcing. Auto-open only when they pick a sub.
-      }
-    }, 0);
   }
 
   primaryEl.addEventListener("click", (event) => {
@@ -112,12 +95,10 @@
     const emotion = emotions.find((e) => e.id === btn.dataset.emotion);
     if (!emotion) return;
     selectedEmotion = emotion;
-
     primaryEl.querySelectorAll(".emotion-btn").forEach((el) => {
       el.classList.toggle("is-selected", el === btn);
     });
     renderSubEmotions(emotion);
-    maybeAutoIntervene(emotion);
   });
 
   subEl.addEventListener("click", (event) => {
@@ -125,24 +106,17 @@
     if (!btn || !selectedEmotion) return;
     const sub = selectedEmotion.subs.find((s) => s.id === btn.dataset.sub);
     if (!sub) return;
-
     subEl.querySelectorAll(".chip-btn").forEach((el) => {
       el.classList.toggle("is-selected", el === btn);
     });
     renderCards(sub);
-
-    // Auto-show intervention path hint via button; for anxiety jump is optional.
-    // Spec: intervention appears automatically based on feeling — open after card reveal.
     if (selectedEmotion.intervention) {
       window.setTimeout(() => {
-        if (selectedEmotion?.intervention) {
-          showPanel(selectedEmotion.intervention);
-        }
+        if (selectedEmotion?.intervention) showPanel(selectedEmotion.intervention);
       }, 2200);
     }
   });
 
-  // Watch alert
   document.getElementById("btn-watch").addEventListener("click", () => {
     watchAlert.classList.remove("hidden");
     watchAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -155,19 +129,15 @@
   document.getElementById("btn-start-feelings").addEventListener("click", () => {
     watchAlert.classList.add("hidden");
     showPanel("feelings");
-    primaryEl.classList.add("animate-popIn");
   });
 
-  // Bottom nav
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => showPanel(btn.dataset.nav));
   });
 
-  // Breathing text cycle
   function startBreathing() {
     stopBreathing();
     breathIndex = 0;
-    breathText.textContent = breathSteps[0].text;
     const tick = () => {
       breathText.textContent = breathSteps[breathIndex].text;
       const wait = breathSteps[breathIndex].duration;
@@ -184,7 +154,6 @@
     }
   }
 
-  // Positives + localStorage
   function loadPositives() {
     try {
       const raw = localStorage.getItem(storageKey);
@@ -203,13 +172,20 @@
     localStorage.setItem(storageKey, JSON.stringify(items));
   }
 
+  function escapeHtml(str) {
+    return str
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
   function renderPositives() {
     const items = loadPositives();
     if (!items.length) {
-      positivesList.innerHTML = `
-        <div class="rounded-[1.35rem] bg-skySoft/50 p-4 text-center text-sm text-slate-500">
-          صندوقك فاضي الآن… أضف أول لمعة إيجابية ✨
-        </div>`;
+      positivesList.innerHTML =
+        '<div class="empty-box">صندوقك فاضي الآن… أضف أول لمعة إيجابية ✨</div>';
       return;
     }
     positivesList.innerHTML = items
@@ -220,7 +196,7 @@
           <span class="badge">${item.badge || "إيجابية"}</span>
           <button type="button" class="delete-btn" data-delete="${item.id}" aria-label="حذف">حذف</button>
         </div>
-        <p class="text-sm leading-relaxed text-slate-700">${escapeHtml(item.text)}</p>
+        <p>${escapeHtml(item.text)}</p>
       </article>`
       )
       .join("");
@@ -239,27 +215,12 @@
     const text = positiveInput.value.trim();
     if (!text) return;
     const items = loadPositives();
-    items.unshift({
-      id: `p-${Date.now()}`,
-      text,
-      badge: "منّي",
-    });
+    items.unshift({ id: `p-${Date.now()}`, text, badge: "منّي" });
     savePositives(items);
     positiveInput.value = "";
     renderPositives();
   });
 
-  function escapeHtml(str) {
-    return str
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#39;");
-  }
-
-  // Init
   renderPrimaryEmotions();
   showPanel("feelings");
-  if (window.lucide) window.lucide.createIcons();
 })();

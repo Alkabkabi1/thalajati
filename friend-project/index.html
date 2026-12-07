@@ -4,293 +4,126 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>نَبْضَة — مدرب الذكاء العاطفي</title>
-    <meta
-      name="description"
-      content="نَبْضَة: مدرب ذكاء عاطفي لطيف للكبار والأطفال"
-    />
+    <meta name="description" content="نَبْضَة: مدرب ذكاء عاطفي لطيف للكبار والأطفال" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              skySoft: "#E0F2FE",
-              tealCalm: "#50B8B8",
-              coralWarm: "#FF8A80",
-              creamBg: "#F8F9FA",
-            },
-            fontFamily: {
-              tajawal: ["Tajawal", "sans-serif"],
-            },
-            boxShadow: {
-              soft: "0 10px 30px rgba(80, 184, 184, 0.18)",
-              coral: "0 10px 28px rgba(255, 138, 128, 0.25)",
-            },
-            keyframes: {
-              floaty: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-6px)" },
-              },
-              popIn: {
-                "0%": { opacity: "0", transform: "scale(0.92) translateY(8px)" },
-                "100%": { opacity: "1", transform: "scale(1) translateY(0)" },
-              },
-              breathe: {
-                "0%, 100%": { transform: "scale(0.72)" },
-                "50%": { transform: "scale(1.08)" },
-              },
-              pulseSoft: {
-                "0%, 100%": { opacity: "0.55" },
-                "50%": { opacity: "1" },
-              },
-            },
-            animation: {
-              floaty: "floaty 3.2s ease-in-out infinite",
-              popIn: "popIn 0.35s ease-out both",
-              breathe: "breathe 12s ease-in-out infinite",
-              pulseSoft: "pulseSoft 2.4s ease-in-out infinite",
-            },
-          },
-        },
-      };
-    </script>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body class="font-tajawal bg-creamBg text-slate-700 antialiased">
-    <div
-      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      aria-hidden="true"
-    >
-      <div
-        class="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-skySoft opacity-80 blur-2xl"
-      ></div>
-      <div
-        class="absolute top-1/3 -left-20 h-64 w-64 rounded-full bg-[#D8F3F1] opacity-90 blur-2xl"
-      ></div>
-      <div
-        class="absolute bottom-10 right-10 h-52 w-52 rounded-full bg-[#FFE4E1] opacity-70 blur-2xl"
-      ></div>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <span class="a"></span>
+      <span class="b"></span>
+      <span class="c"></span>
     </div>
 
-    <div class="mx-auto flex min-h-screen max-w-lg flex-col px-4 pb-28 pt-5">
-      <!-- Header -->
-      <header class="mb-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div
-            class="flex h-14 w-14 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-tealCalm to-[#7AD4D0] shadow-soft animate-floaty"
-          >
-            <span class="text-2xl" aria-hidden="true">💓</span>
-          </div>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">💓</div>
           <div>
-            <h1 class="text-2xl font-extrabold tracking-wide text-slate-800">
-              نَبْضَة
-            </h1>
-            <p class="text-sm text-slate-500">مدرب مشاعر لطيف للكل ✨</p>
+            <h1>نَبْضَة</h1>
+            <p>مدرب مشاعر لطيف للكل ✨</p>
           </div>
         </div>
-        <button
-          id="btn-watch"
-          type="button"
-          class="rounded-2xl bg-white px-3 py-2 text-xs font-bold text-tealCalm shadow-soft ring-1 ring-skySoft transition hover:scale-[1.02] active:scale-95"
-        >
-          محاكاة تنبيه الساعة الذكية ⌚
-        </button>
+        <button id="btn-watch" type="button" class="btn-watch">محاكاة تنبيه الساعة الذكية ⌚</button>
       </header>
 
-      <!-- Alert toast -->
-      <div
-        id="watch-alert"
-        class="mb-4 hidden animate-popIn rounded-[1.6rem] bg-white p-4 shadow-coral ring-1 ring-[#FFD5D0]"
-        role="dialog"
-        aria-live="polite"
-      >
-        <div class="flex items-start gap-3">
-          <div
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFE8E5] text-xl"
-          >
-            ⌚
+      <div id="watch-alert" class="watch-alert hidden" role="dialog" aria-live="polite">
+        <div class="watch-alert-inner">
+          <div class="watch-icon" aria-hidden="true">⌚</div>
+          <div style="flex: 1">
+            <strong>تنبيه لطيف من نبضة</strong>
+            <p>لاحظت أن نبضك ارتفع قليلاً.. هل تود أن نكتشف شعورك معاً؟</p>
+            <button id="btn-start-feelings" type="button" class="btn-coral">نعم، لنبدأ</button>
           </div>
-          <div class="flex-1">
-            <p class="text-sm font-bold text-slate-800">تنبيه لطيف من نبضة</p>
-            <p class="mt-1 text-sm leading-relaxed text-slate-600">
-              لاحظت أن نبضك ارتفع قليلاً.. هل تود أن نكتشف شعورك معاً؟
-            </p>
-            <button
-              id="btn-start-feelings"
-              type="button"
-              class="mt-3 rounded-full bg-coralWarm px-4 py-2 text-sm font-bold text-white shadow-coral transition hover:brightness-105 active:scale-95"
-            >
-              نعم، لنبدأ
-            </button>
-          </div>
-          <button
-            id="btn-dismiss-alert"
-            type="button"
-            class="rounded-full p-1 text-slate-400 hover:bg-slate-50"
-            aria-label="إغلاق"
-          >
-            ✕
-          </button>
+          <button id="btn-dismiss-alert" type="button" class="btn-dismiss" aria-label="إغلاق">✕</button>
         </div>
       </div>
 
-      <!-- Main panels -->
-      <main class="flex-1 space-y-4">
-        <!-- Feelings panel -->
+      <main>
         <section id="panel-feelings" class="panel-section">
-          <div
-            class="rounded-[1.8rem] bg-white/90 p-5 shadow-soft ring-1 ring-skySoft backdrop-blur"
-          >
-            <div class="mb-4 flex items-center justify-between">
+          <div class="panel-card">
+            <div class="panel-head">
               <div>
-                <h2 class="text-lg font-extrabold text-slate-800">
-                  عجلة المشاعر
-                </h2>
-                <p class="text-sm text-slate-500">
-                  اختر كيف تشعر الآن… نساعدك بلطف
-                </p>
+                <h2>عجلة المشاعر</h2>
+                <p>اختر كيف تشعر الآن… نساعدك بلطف</p>
               </div>
-              <span class="text-3xl animate-floaty" aria-hidden="true">🌈</span>
+              <span class="panel-emoji" aria-hidden="true">🌈</span>
             </div>
-
-            <div
-              id="primary-emotions"
-              class="grid grid-cols-2 gap-3 sm:grid-cols-4"
-            ></div>
-
-            <div id="sub-emotions-wrap" class="mt-5 hidden animate-popIn">
-              <p class="mb-2 text-sm font-bold text-slate-600">
-                أدق شوي… أي شعور أقرب؟
-              </p>
-              <div id="sub-emotions" class="flex flex-wrap gap-2"></div>
+            <div id="primary-emotions" class="emotion-grid"></div>
+            <div id="sub-emotions-wrap" class="sub-wrap hidden">
+              <p>أدق شوي… أي شعور أقرب؟</p>
+              <div id="sub-emotions" class="chip-row"></div>
             </div>
-
-            <div id="expression-cards" class="mt-5 hidden space-y-3"></div>
+            <div id="expression-cards" class="cards-stack hidden"></div>
           </div>
         </section>
 
-        <!-- Breathing panel -->
         <section id="panel-breathe" class="panel-section hidden">
-          <div
-            class="rounded-[1.8rem] bg-white/90 p-5 shadow-soft ring-1 ring-skySoft backdrop-blur"
-          >
-            <div class="mb-2 flex items-center justify-between">
+          <div class="panel-card">
+            <div class="panel-head">
               <div>
-                <h2 class="text-lg font-extrabold text-slate-800">
-                  تمرين التنفس
-                </h2>
-                <p class="text-sm text-slate-500">
-                  راقب الدائرة… وتنفّس معها بهدوء
-                </p>
+                <h2>تمرين التنفس</h2>
+                <p>راقب الدائرة… وتنفّس معها بهدوء</p>
               </div>
-              <span class="text-3xl" aria-hidden="true">🫧</span>
+              <span class="panel-emoji" aria-hidden="true">🫧</span>
             </div>
-
-            <div class="relative mx-auto my-8 flex h-56 w-56 items-center justify-center">
-              <div
-                class="absolute h-full w-full rounded-full bg-skySoft/70 animate-pulseSoft"
-              ></div>
-              <div
-                id="breath-circle"
-                class="relative flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br from-tealCalm to-[#8AD9D5] shadow-soft"
-              >
-                <p
-                  id="breath-text"
-                  class="px-4 text-center text-base font-bold text-white"
-                >
-                  شهيق عميق...
-                </p>
+            <div class="breath-wrap">
+              <div class="breath-halo" aria-hidden="true"></div>
+              <div id="breath-circle">
+                <p id="breath-text">شهيق عميق...</p>
               </div>
             </div>
-
-            <p class="text-center text-sm text-slate-500">
-              كل دورة ≈ ٤ ثوانٍ شهيق · ٤ حبس · ٤ زفير
-            </p>
+            <p class="breath-hint">كل دورة ≈ ٤ ثوانٍ شهيق · ٤ حبس · ٤ زفير</p>
           </div>
         </section>
 
-        <!-- Positives panel -->
         <section id="panel-positives" class="panel-section hidden">
-          <div
-            class="rounded-[1.8rem] bg-white/90 p-5 shadow-soft ring-1 ring-skySoft backdrop-blur"
-          >
-            <div class="mb-4 flex items-center justify-between">
+          <div class="panel-card">
+            <div class="panel-head">
               <div>
-                <h2 class="text-lg font-extrabold text-slate-800">
-                  صندوق الإيجابيات
-                </h2>
-                <p class="text-sm text-slate-500">
-                  تذكّر الأشياء الحلوة فيك وفي يومك
-                </p>
+                <h2>صندوق الإيجابيات</h2>
+                <p>تذكّر الأشياء الحلوة فيك وفي يومك</p>
               </div>
-              <span class="text-3xl animate-floaty" aria-hidden="true">🎁</span>
+              <span class="panel-emoji" aria-hidden="true">🎁</span>
             </div>
-
-            <div id="positives-list" class="space-y-3"></div>
-
-            <form id="positive-form" class="mt-4 space-y-2">
-              <label class="block text-sm font-bold text-slate-600" for="positive-input">
-                أضف موقفاً إيجابياً جديداً
-              </label>
+            <div id="positives-list" class="positives-list"></div>
+            <form id="positive-form" class="positive-form">
+              <label for="positive-input">أضف موقفاً إيجابياً جديداً</label>
               <textarea
                 id="positive-input"
                 rows="2"
                 maxlength="180"
                 placeholder="مثال: اليوم ساعدت أخي وضحكت معه…"
-                class="w-full resize-none rounded-2xl border-0 bg-skySoft/60 px-4 py-3 text-sm text-slate-700 outline-none ring-1 ring-transparent placeholder:text-slate-400 focus:ring-tealCalm"
               ></textarea>
-              <button
-                type="submit"
-                class="w-full rounded-2xl bg-tealCalm py-3 text-sm font-extrabold text-white shadow-soft transition hover:brightness-105 active:scale-[0.98]"
-              >
-                احفظ في صندوقي ✨
-              </button>
+              <button type="submit" class="btn-teal">احفظ في صندوقي ✨</button>
             </form>
           </div>
         </section>
       </main>
     </div>
 
-    <!-- Bottom nav -->
-    <nav
-      class="fixed inset-x-0 bottom-0 z-40 border-t border-skySoft/80 bg-white/95 backdrop-blur"
-      aria-label="القائمة السفلية"
-    >
-      <div class="mx-auto flex max-w-lg items-stretch justify-around px-2 py-2">
-        <button
-          type="button"
-          data-nav="feelings"
-          class="nav-btn nav-active flex flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-xs font-bold"
-        >
-          <span data-lucide="heart" class="nav-icon"></span>
+    <nav class="bottom-nav" aria-label="القائمة السفلية">
+      <div class="bottom-nav-inner">
+        <button type="button" data-nav="feelings" class="nav-btn nav-active">
+          <span class="nav-icon" aria-hidden="true">💜</span>
           المشاعر
         </button>
-        <button
-          type="button"
-          data-nav="breathe"
-          class="nav-btn flex flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-xs font-bold text-slate-400"
-        >
-          <span data-lucide="wind" class="nav-icon"></span>
+        <button type="button" data-nav="breathe" class="nav-btn">
+          <span class="nav-icon" aria-hidden="true">💨</span>
           التنفس
         </button>
-        <button
-          type="button"
-          data-nav="positives"
-          class="nav-btn flex flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-xs font-bold text-slate-400"
-        >
-          <span data-lucide="sparkles" class="nav-icon"></span>
+        <button type="button" data-nav="positives" class="nav-btn">
+          <span class="nav-icon" aria-hidden="true">✨</span>
           الإيجابيات
         </button>
       </div>
     </nav>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="./js/data.js"></script>
     <script src="./js/app.js"></script>
   </body>
