@@ -14,6 +14,4 @@
 - العرض HTML: https://alkabkabi1.github.io/thalajati/pitch/
 - Brand Hub: https://alkabkabi1.github.io/thalajati/brand/
 
-## ملاحظة الفيديو
-
-شريحة ٩ فيها مكان لتسجيل الشاشة — يُضاف لاحقًا في محادثة منفصلة حسب دليل نمكّن (خطوة ٤).
+١٥ شريحة · بدون شريحة تسجيل الشاشة (الفيديو اختياري في التسليم).

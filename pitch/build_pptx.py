@@ -221,36 +221,7 @@ def build():
         LEAF,
     )
 
-    # 9 Demo placeholder
-    s = prs.slides.add_slide(blank(prs))
-    fill_slide(s, LEAF_DEEP)
-    add_textbox(s, MARGIN, Inches(2.5), W - 2 * MARGIN, Inches(1), "ثلاجتي قيد الاستخدام", 40, True, WHITE, PP_ALIGN.CENTER)
-    add_textbox(
-        s,
-        MARGIN,
-        Inches(3.7),
-        W - 2 * MARGIN,
-        Inches(0.7),
-        "مكان تسجيل الشاشة — يُضاف لاحقًا",
-        22,
-        False,
-        WHITE,
-        PP_ALIGN.CENTER,
-    )
-    add_textbox(
-        s,
-        MARGIN,
-        Inches(4.5),
-        W - 2 * MARGIN,
-        Inches(0.5),
-        "المسار: رئيسية → ثلاجة → نتائج",
-        16,
-        False,
-        SAFFRON,
-        PP_ALIGN.CENTER,
-    )
-
-    # 10 Mood
+    # 9 Mood
     s = prs.slides.add_slide(blank(prs))
     fill_slide(s, BG)
     add_textbox(s, MARGIN, Inches(0.45), W - 2 * MARGIN, Inches(0.7), "واضح ومرتاح", 36, True, INK)
@@ -386,7 +357,7 @@ def build():
         add_textbox(s, Inches(1.0), y + Inches(0.2), W - Inches(2.2), Inches(0.55), d, 20, True, INK)
         y += Inches(1.05)
 
-    # 16 CTA
+    # 15 CTA
     s = prs.slides.add_slide(blank(prs))
     fill_slide(s, LEAF)
     add_textbox(s, MARGIN, Inches(2.0), W - 2 * MARGIN, Inches(1.2), "ثلاجتي", 60, True, WHITE, PP_ALIGN.CENTER)
